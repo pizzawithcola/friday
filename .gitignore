@@ -1,4 +1,5 @@
 # Xcode
+xcuserdata/
 *.xcuserdata
 *.xcworkspace/xcuserdata
 DerivedData/

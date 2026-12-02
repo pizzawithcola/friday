@@ -7,7 +7,7 @@ import SwiftUI
 
 // MARK: - Shared Styling
 
-/// 根据完成率返回进度条颜色
+/// Returns the progress bar color for a completion rate.
 func progressColor(rate: Double) -> Color {
     if rate >= 1.0 { return .green }
     if rate >= 0.6 { return .blue }
@@ -15,7 +15,7 @@ func progressColor(rate: Double) -> Color {
     return .red
 }
 
-/// 共享的日期格式化器（避免重复创建 DateFormatter）
+/// Shared date formatter (avoids recreating DateFormatter).
 private let dateFormatter: DateFormatter = {
     let f = DateFormatter()
     f.dateFormat = "MM/dd"
@@ -27,7 +27,7 @@ func shortDateString(_ date: Date?) -> String {
     return dateFormatter.string(from: date)
 }
 
-/// 优先级角标信息
+/// Priority badge metadata.
 func priorityBadgeInfo(_ priority: TaskPriority) -> (color: Color, label: String) {
     switch priority {
     case .urgent: return (.red, "!!!")
@@ -39,7 +39,7 @@ func priorityBadgeInfo(_ priority: TaskPriority) -> (color: Color, label: String
 
 // MARK: - Shared View Components
 
-/// 统一的迷你统计标签
+/// A compact, reusable stat label.
 struct StatTag: View {
     let icon: String
     let value: String
@@ -61,7 +61,7 @@ struct StatTag: View {
     }
 }
 
-/// 优先级角标 View
+/// Priority badge view.
 struct PriorityBadge: View {
     let priority: TaskPriority
 
@@ -77,7 +77,7 @@ struct PriorityBadge: View {
     }
 }
 
-/// 进度条组件
+/// Progress bar component.
 struct ProgressBar: View {
     let completionRate: Double
     let completedText: String
@@ -112,7 +112,7 @@ struct ProgressBar: View {
 
 // MARK: - Edit Sheet Shared Sections
 
-/// 通用标题输入 Section
+/// Reusable title input section.
 struct EditTitleSection: View {
     @Binding var title: String
 
@@ -123,7 +123,7 @@ struct EditTitleSection: View {
     }
 }
 
-/// 通用备注输入 Section
+/// Reusable notes input section.
 struct EditNotesSection: View {
     @Binding var notes: String?
 
@@ -138,7 +138,7 @@ struct EditNotesSection: View {
     }
 }
 
-/// 通用详情 Section（Priority + DueDate）
+/// Reusable details section (priority + due date).
 struct EditDetailsSection: View {
     @Binding var priority: TaskPriority
     @Binding var dueDate: Date?

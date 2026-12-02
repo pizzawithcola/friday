@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-// 优先级枚举
+// Priority levels
 enum TaskPriority: String, Codable, CaseIterable {
     case low = "Low"
     case medium = "Medium"
@@ -18,7 +18,7 @@ enum TaskPriority: String, Codable, CaseIterable {
     }
 }
 
-// Task（任务）- 支持递归子任务
+// Task - supports recursive sub-tasks
 @Model
 final class Task {
     var id: UUID = UUID()
@@ -42,7 +42,7 @@ final class Task {
 }
 
 extension Task {
-    /// 递归从当前 Task 及所有子任务中累加统计数据
+    /// Recursively accumulates statistics from this task and all sub-tasks.
     func accumulateStats(total: inout Int, completed: inout Int,
                          highPriority: inout Int, overdue: inout Int,
                          nearestDue: inout Date?, now: Date = Date()) {
@@ -61,7 +61,7 @@ extension Task {
     }
 }
 
-// Goal（阶段性目标）
+// Goal - a milestone
 @Model
 final class Goal {
     var id: UUID = UUID()
@@ -80,7 +80,7 @@ final class Goal {
     }
 }
 
-// Workspace（工作区 / 大项目）
+// Workspace - a large project
 @Model
 final class Workspace {
     var id: UUID = UUID()
@@ -95,7 +95,7 @@ final class Workspace {
     }
 }
 
-// Workspace 统计数据结构
+// Aggregated statistics for a Workspace
 struct WorkspaceStats {
     var goalsCount: Int = 0
     var totalTasks: Int = 0
@@ -109,7 +109,7 @@ struct WorkspaceStats {
 }
 
 extension Workspace {
-    /// 递归统计所有 Goal → Task（含嵌套子任务）的汇总数据
+    /// Recursively aggregates stats across all Goals → Tasks (including nested sub-tasks).
     var stats: WorkspaceStats {
         var result = WorkspaceStats(goalsCount: goals.count)
         for goal in goals {
@@ -124,7 +124,7 @@ extension Workspace {
     }
 }
 
-// Goal 统计数据结构
+// Aggregated statistics for a Goal
 struct GoalStats {
     var totalTasks: Int = 0
     var completedTasks: Int = 0
@@ -137,7 +137,7 @@ struct GoalStats {
 }
 
 extension Goal {
-    /// 递归统计 Task（含嵌套子任务）的汇总数据
+    /// Recursively aggregates stats across all Tasks (including nested sub-tasks).
     var stats: GoalStats {
         var result = GoalStats()
         for task in tasks {

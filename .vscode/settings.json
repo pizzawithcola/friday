@@ -1,0 +1,13 @@
+{
+  "search.exclude": {
+    "**/xcuserdata": true,
+    "**/DerivedData": true
+  },
+  "files.exclude": {
+    "**/xcuserdata": true
+  },
+  "files.watcherExclude": {
+    "**/xcuserdata/**": true,
+    "**/DerivedData/**": true
+  }
+}
